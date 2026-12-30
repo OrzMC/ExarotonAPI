@@ -5,11 +5,22 @@ on:
   push:
     branches:
       - main
+  # 夜间主架构（Apple Silicon）完整回归：日常 PR/push 走独立 Intel 池 macos-15-intel。
+  schedule:
+    - cron: "23 21 * * *"
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "覆盖 macOS runner 标签（留空 = macos-15-intel；可填 macos-26）"
+        required: false
+        type: string
+        default: ""
 
 jobs:
   test:
-    runs-on: macos-26
-    timeout-minutes: 20
+    # 日常 PR/push 用标准 Intel 池 macos-15-intel；schedule / 手动输入可回主架构 macos-26。
+    runs-on: ${{ github.event_name == 'schedule' && 'macos-26' || (inputs.runner || 'macos-15-intel') }}
+    timeout-minutes: 30
     env:
       TOKEN: ${{ secrets.EXAROTON_TOKEN }}
       SERVER: ${{ secrets.EXAROTON_SERVER }}
@@ -28,9 +39,9 @@ jobs:
           path: |
             .build
             .swiftpm
-          key: ${{ runner.os }}-spm-${{ hashFiles('Package.resolved') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-spm-${{ hashFiles('Package.resolved') }}
           restore-keys: |
-            ${{ runner.os }}-spm-
+            ${{ runner.os }}-${{ runner.arch }}-spm-
 
       - name: Run tests
         run: swift test
