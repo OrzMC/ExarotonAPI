@@ -380,3 +380,7 @@ If things goes well, you will see the unittests run and success or fail as follo
 [openapi http client cases]: <https://github.com/OrzMC/ExarotonAPI/blob/main/Tests/ExarotonHTTPTests/ExarotonHTTPUnitTests.swift>
 [websocket send message cases]: <https://github.com/OrzMC/ExarotonAPI/blob/main/Sources/ExarotonWebSocket/ExarotonWebSocketAPI.swift>
 [websocket message receive handler]: <https://github.com/OrzMC/ExarotonAPI/blob/main/Tests/ExarotonWebSocketTests/ExarotonWebSocketEventDelegateHandler.swift>
+
+---
+
+CI macOS runner 策略（日常 `macos-15-intel` + 每日 `macos-26` arm64 回归）见 [`docs/ci-runners.md`](docs/ci-runners.md)。
